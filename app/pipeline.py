@@ -23,8 +23,8 @@ def build_and_push(repo_path: str) -> dict:
     if not code_files:
         raise ValueError(f"No code files found under {root}")
 
-    extraction = extract(code_files)
-    graph = build_from_json(extraction, directed=False)
+    extraction = extract(code_files, root=root)
+    graph = build_from_json(extraction)
     if graph.number_of_nodes() == 0:
         raise ValueError("Extraction produced no nodes")
 
